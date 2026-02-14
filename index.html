@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wonderful Indonesia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f5f7fa;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(90deg, #1a8041, #9abea9);
+            padding: 10px 30px;
+            color: #fff;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #fff;
+            padding: 3px;
+        }
+
+        .menu {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .menu li {
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .menu li:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .content {
+            padding: 80px 60px;
+        }
+
+        .content h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #1a8041;
+        }
+
+        .content p {
+            font-size: 17px;
+            max-width: 600px;
+            line-height: 1.6;
+        }
+
+        .hero {
+            width: 100%;
+            height: 550px;
+            background-image: url("https://lp-cms-production.imgix.net/2024-08/Indonesia-Nusa-Penida-Cocos.Bounty-shutterstock1639593934-RFE.jpg?fit=crop&w=750&auto=format&q=75");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-text {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 30px 40px;
+            border-radius: 12px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .hero-text h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+        }
+
+        .event-section {
+            padding: 50px 20px;
+            text-align: center;
+            background: #f9fafc;
+            font-family: Arial, sans-serif;
+        }
+
+        .event-section h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #222;
+        }
+
+        .event-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: 0.3s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .event-card img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+        }
+
+        .event-content {
+            padding: 15px;
+            text-align: left;
+        }
+
+        .event-content h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .event-date {
+            font-size: 14px;
+            color: #1a8041;
+            margin-bottom: 6px;
+        }
+
+        .event-location {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .premium-destinasi {
+            padding: 90px 20px;
+            background: radial-gradient(circle at top, #001f3f, #000);
+            color: white;
+            font-family: "Poppins", sans-serif;
+            overflow: hidden;
+        }
+
+        .destinasi-header {
+            text-align: center;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .destinasi-header h2 {
+            font-size: 45px;
+            font-weight: 800;
+        }
+
+        .destinasi-header p {
+            opacity: 0.85;
+            margin-top: 10px;
+        }
+
+        /* ===== SLIDER HORIZONTAL ===== */
+        .destinasi-slider {
+            margin-top: 60px;
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding-bottom: 20px;
+        }
+
+        .destinasi-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .destinasi-slider::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+        }
+
+        /* ===== CARD GLASS ===== */
+        .destinasi-card {
+            min-width: 280px;
+            scroll-snap-align: center;
+            border-radius: 22px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+            transition: 0.5s ease;
+        }
+
+        .destinasi-card:hover {
+            transform: translateY(-12px) scale(1.05);
+            box-shadow: 0 0 35px rgba(0, 255, 255, 0.5);
+        }
+
+        .destinasi-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        /* BADGE */
+        .badge {
+            position: absolute;
+            margin: 15px;
+            padding: 6px 14px;
+            border-radius: 14px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .hidden {
+            background: rgba(0, 255, 200, 0.25);
+        }
+
+        .popular {
+            background: rgba(255, 200, 0, 0.25);
+        }
+
+        .adventure {
+            background: rgba(255, 0, 120, 0.25);
+        }
+
+        .culture {
+            background: rgba(120, 0, 255, 0.25);
+        }
+
+        /* INFO */
+        .destinasi-info {
+            padding: 18px;
+        }
+
+        .destinasi-info h3 {
+            font-size: 20px;
+        }
+
+        .extra {
+            display: flex;
+            justify-content: space-between;
+            margin: 12px 0;
+        }
+
+        .harga {
+            font-weight: bold;
+            color: #00ffc8;
+        }
+
+        .premium-destinasi {
+            padding: 90px 20px;
+
+            /* 🌿 Tropical Green Premium Background */
+            background: radial-gradient(circle at top,
+                    #00ffb3,
+                    #007a4d,
+                    #003d2b,
+                    #000);
+
+            color: white;
+            font-family: "Poppins", sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Tambahan efek glow hijau */
+        .premium-destinasi::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle,
+                    rgba(0, 255, 170, 0.25),
+                    transparent 70%);
+            filter: blur(90px);
+            z-index: 0;
+        }
+
+        .destinasi-header,
+        .destinasi-slider {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Grid Card */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        /* Card Style */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            transition: all 0.35s ease;
+            position: relative;
+        }
+
+        /* Hover Effect */
+        .card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Gambar Card */
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            transition: 0.4s;
+        }
+
+        .card:hover img {
+            transform: scale(1.08);
+        }
+
+        /* Isi Card */
+        .card-content {
+            padding: 18px;
+        }
+
+        /* Nama Wisata */
+        .card-content h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1a8041;
+            margin-bottom: 10px;
+        }
+
+        /* Info Lokasi & Jam */
+        .info {
+            font-size: 0.9rem;
+            margin: 6px 0;
+            color: #444;
+        }
+
+        /* Harga Tiket */
+        .price {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #ff3d6d;
+        }
+
+        /* Tombol Booking */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(135deg, #1a8041, #9abea9);
+            transition: 0.3s;
+        }
+
+        /* Hover Button */
+        .btn:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+
+        /* Responsive Mobile */
+        @media (max-width: 600px) {
+            .container h2 {
+                font-size: 1.8rem;
+            }
+
+            .card img {
+                height: 160px;
+            }
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.3rem;
+            font-weight: 800;
+        }
+
+        /* Container Card */
+        .guide-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        /* Card */
+        .guide-card {
+            background: white;
+            color: #333;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Icon */
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        /* Button */
+        .btn-detail {
+            margin-top: 15px;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1a8041, #9abea9);
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn-detail:hover {
+            opacity: 0.9;
+            transform: scale(1.05);
+        }
+
+        /* Detail Box */
+        .detail {
+            max-height: 0;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.9);
+            color: #222;
+            margin-top: 15px;
+            border-radius: 15px;
+            padding: 0 15px;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        /* Active Detail */
+        .detail.active {
+            max-height: 200px;
+            padding: 15px;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a8041, #9abea9);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+            border-radius: 15px 15px 0 0;
+            font-size: 0.9rem;
+        }
+
+        .contact-card {
+  width: 340px;
+  padding: 30px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #9abea9, #d9f3e3);
+  text-align: left;
+
+  /* Jarak dengan card sebelumnya */
+  margin: 60px auto;
+
+  /* Shadow lebih halus */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+
+  /* Animasi hover */
+  transition: 0.3s ease;
+}
+
+.contact-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.25);
+}
+
+/* Judul */
+.contact-card h2 {
+  color: #1a8041;
+  margin-bottom: 15px;
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+/* Text */
+.contact-card p {
+  margin: 10px 0;
+  font-size: 0.95rem;
+  color: #2f3a33;
+  line-height: 1.5;
+}
+
+/* Button */
+.contact-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #1a8041;
+  color: white;
+  text-decoration: none;
+  border-radius: 12px;
+  font-weight: bold;
+
+  transition: 0.3s ease;
+}
+
+.contact-btn:hover {
+  background: #145f30;
+  transform: scale(1.05);
+}
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://images.seeklogo.com/logo-png/33/1/wonderful-indonesia-new-logo-png_seeklogo-339325.png"
+                alt="Logo">
+            <span>Wonderful Indonesia</span>
+        </div>
+
+        <ul class="menu">
+            <li><i class="#home"></i> Home</li>
+            <li><i class="#event"></i> Event</li>
+            <li><i class="#destinasi"></i> Destinasi</li>
+            <li><i class="#panduan"></i> Panduan</li>
+            <li><i class="#contact"></i> Contact</li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <section id="home">
+            <h1>Wonderful Indonesia</h1>
+            <p>Jelajahi pesona alam dan budaya Indonesia</p>
+        </div>
+        </section>
+    </section>
+
+    <section id="event">
+    <section class="event-section">
+        <h1>Kalender Event</h1>
+        <div class="event-container">
+
+            <!-- Card 1 -->
+            <div class="event-card">
+                <img src="https://regalsprings.co.id/wp-content/uploads/2023/05/Danau-Toba.png"
+                    alt="Festival Danau Toba">
+                <div class="event-content">
+                    <h3>Festival Danau Toba</h3>
+                    <p class="event-date">
+                        <i class="fa-solid fa-calendar-days"></i> 15 Maret 2026
+                    </p>
+                    <p class="event-location">Sumatera Utara</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="event-card">
+                <img src="https://english.news.cn/20230619/0cf5c50637034403a65e83a2810dac77/202306190cf5c50637034403a65e83a2810dac77_d6ae3349-6c58-49d7-ac48-09c3a540ba6e.jpg"
+                    alt="Bali Arts Festival">
+                <div class="event-content">
+                    <h3>Bali Arts Festival</h3>
+                    <p class="event-date">
+                        <i class="fa-solid fa-calendar-days"></i> 20 Juni 2026
+                    </p>
+                    <p class="event-location">Denpasar, Bali</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="event-card">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.wojL4nCWiiUx2gOPB1GC8gHaEK?cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="Festival Pesona Raja Ampat">
+                <div class="event-content">
+                    <h3>Pesona Raja Ampat</h3>
+                    <p class="event-date">
+                        <i class="fa-solid fa-calendar-days"></i> 12 Oktober 2026
+                    </p>
+                    <p class="event-location">Papua Barat</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="event-card">
+                <img src="https://indonesiakaya.com/wp-content/uploads/2020/10/8__Pasangan_yang_diarak_dalam_sebuah_tandu_menjadi_tontonan_menarik_di_Festival_Krakatau-1.jpg"
+                    alt="Festival Krakatau">
+                <div class="event-content">
+                    <h3>Festival Krakatau</h3>
+                    <p class="event-date">
+                        <i class="fa-solid fa-calendar-days"></i> 5 September 2026
+                    </p>
+                    <p class="event-location">Lampung</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="event-card">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.4fqhJntQ58y-Ggj_tIJcfwHaE8?cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="Festival Borobudur">
+                <div class="event-content">
+                    <h3>Festival Borobudur</h3>
+                    <p class="event-date">
+                        <i class="fa-solid fa-calendar-days"></i> 18 Juli 2026
+                    </p>
+                    <p class="event-location">Magelang, Jawa Tengah</p>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="event-card">
+                <img src="https://media.gettyimages.com/id/1402293187/photo/people-visit-exotica-bromo-festival.jpg?s=1024x1024&w=gi&k=20&c=qSYfDaL_Qe94_64loKhPTzBLlOXRRFIAtIKN5hRr8fE="
+                    alt="Festival Bromo">
+                <div class="event-content">
+                    <h3>Festival Bromo</h3>
+                    <p class="event-date">
+                        <i class="fa-solid fa-calendar-days"></i> 10 Agustus 2026
+                    </p>
+                    <p class="event-location">Probolinggo, Jawa Timur</p>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="event-card">
+                <img src="https://asset-2.tstatic.net/kupang/foto/bank/images/Dokumentasi-Festival-Golo-Koe-tahun-2022-lalu.jpg"
+                    alt="Festival Labuan Bajo">
+                <div class="event-content">
+                    <h3>Festival Labuan Bajo</h3>
+                    <p class="event-date">
+                        <i class="fa-solid fa-calendar-days"></i> 25 November 2026
+                    </p>
+                    <p class="event-location">NTT, Flores</p>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="event-card">
+                <img src="https://www.kratonjogja.id/assets/content/25a58f24-17b5-4857-b46e-c0d3af30ce50.jpg"
+                    alt="Festival Budaya Jogja">
+                <div class="event-content">
+                    <h3>Festival Budaya Jogja</h3>
+                    <p class="event-date">
+                        <i class="fa-solid fa-calendar-days"></i> 3 Desember 2026
+                    </p>
+                    <p class="event-location">Yogyakarta</p>
+                </div>
+            </div>
+
+        </div>
+
+        </div>
+        </div>
+
+        </div>
+        </section>
+    </section>
+
+
+    <section class="event-section">
+        <h1>Destinasi Wisata</h1>
+        <div class="container">
+            <!-- Card 1 -->
+            <div class="card">
+                <img src="https://tse1.mm.bing.net/th/id/OIP.9KPpN2afH12FnRIphBW36QHaFS?cb=defcachec2&rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="">
+                <div class="card-content">
+                    <h2>Pantai Bali</h2>
+                    <p class="info">📍 Lokasi: Bali</p>
+                    <p class="info">🕒 Jam Buka: 08.00 - 18.00</p>
+                    <p class="price">💰 Tiket: Rp 25.000</p>
+                    <a href="#" class="btn">Booking!</a>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card">
+                <img src="https://th.bing.com/th/id/OIP._9NzU6B69m3AUt2c_j1ANAHaEK?o=7&cb=defcachec2rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="">
+                <div class="card-content">
+                    <h2>Gunung Bromo</h2>
+                    <p class="info">📍 Lokasi: Jawa Timur</p>
+                    <p class="info">🕒 Jam Buka: 04.00 - 17.00</p>
+                    <p class="price">💰 Tiket: Rp 35.000</p>
+                    <a href="#" class="btn">Booking!</a>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card">
+                <img src="https://th.bing.com/th/id/OIP.MJW5Y_vApm0lITuP9nWEjwHaHa?o=7&cb=defcachec2rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="">
+                <div class="card-content">
+                    <h2>Air Terjun Tumpak Sewu</h2>
+                    <p class="info">📍 Lokasi: Lumajang</p>
+                    <p class="info">🕒 Jam Buka: 07.00 - 16.00</p>
+                    <p class="price">💰 Tiket: Rp 20.000</p>
+                    <a href="#" class="btn">Booking!</a>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card">
+                <img src="https://th.bing.com/th/id/OIP.PCnieYiHsRUqSLu_9XnNaQHaE1?o=7&cb=defcachec2rm=3&rs=1&pid=ImgDetMain&o=7&rm=3"
+                    alt="">
+                <div class="card-content">
+                    <h2>Candi Borobudur</h2>
+                    <p class="info">📍 Lokasi: Magelang</p>
+                    <p class="info">🕒 Jam Buka: 06.00 - 17.00</p>
+                    <p class="price">💰 Tiket: Rp 50.000</p>
+                    <a href="#" class="btn">Booking!</a>
+                </div>
+    </section>
+
+    <h1>Panduan Wisata</h1>
+    <div class="guide-container">
+        <!-- Card Transportasi -->
+        <div class="guide-card">
+            <div class="icon">🚍</div>
+            <h2>Transportasi</h2>
+            <p>Pilihan kendaraan menuju lokasi wisata.</p>
+            <button class="btn-detail" onclick="toggleDetail(1)">
+                Lihat Detail
+            </button>
+
+            <div class="detail" id="detail1">
+                <ul>
+                    <li>Gunakan bus atau travel untuk hemat biaya.</li>
+                    <li>Rental motor/mobil jika ingin fleksibel.</li>
+                    <li>Pastikan cek akses jalan sebelum berangkat.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card Biaya -->
+        <div class="guide-card">
+            <div class="icon">💰</div>
+            <h2>Biaya</h2>
+            <p>Estimasi budget perjalanan wisata.</p>
+            <button class="btn-detail" onclick="toggleDetail(2)">
+                Lihat Detail
+            </button>
+
+            <div class="detail" id="detail2">
+                <ul>
+                    <li>Tiket masuk rata-rata Rp 20.000 - Rp 50.000.</li>
+                    <li>Siapkan biaya makan dan penginapan.</li>
+                    <li>Traveler muda bisa pilih paket hemat.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Card Keamanan -->
+        <div class="guide-card">
+            <div class="icon">🛡</div>
+            <h2>Keamanan</h2>
+            <p>Tips keselamatan saat traveling.</p>
+            <button class="btn-detail" onclick="toggleDetail(3)">
+                Lihat Detail
+            </button>
+
+            <div class="detail" id="detail3">
+                <ul>
+                    <li>Jaga barang berharga dan dompet.</li>
+                    <li>Ikuti aturan dan rambu wisata.</li>
+                    <li>Simpan kontak darurat jika diperlukan.</li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleDetail(num) {
+            let detailBox = document.getElementById("detail" + num);
+
+            // Tutup semua detail dulu
+            document.querySelectorAll(".detail").forEach((box) => {
+                if (box !== detailBox) {
+                    box.classList.remove("active");
+                }
+            });
+
+            // Toggle yang dipilih
+            detailBox.classList.toggle("active");
+        }
+    </script>
+
+ <div class="contact-card">
+  <h2>Kontak Kami</h2>
+  <p><strong>Jika ada pertanyaan, silakan hubungi kami:</strong></p>
+
+  <p>📍 Jakarta, Indonesia</p>
+  <p>📧 info@wonderfulindonesia.com</p>
+  <p>📞 +62 812-3456-7890</p>
+
+  <a href="#" class="contact-btn">Kirim Pesan</a>
+</div>
+
+
+
+<footer class="footer">
+        <p>© 2026 Wonderful Indonesia | Explore The Beauty of Nusantara ✨</p>
+    </footer>
+
+    </div>
+</body>
+
+</html>
